@@ -5,7 +5,7 @@ from pathlib import Path
 import json, os, re, sqlite3, time, urllib.request, urllib.error
 
 ROOT = Path(__file__).parent
-DB = ROOT / "data" / "knowledge.db"
+DB = Path(os.getenv('DB_PATH', '/tmp/knowledge-harbor-demo.db' if os.getenv('VERCEL') else str(ROOT / 'data' / 'knowledge.db')))
 DB.parent.mkdir(exist_ok=True)
 SEED = [
  {"title":"基金净值与收益","category":"基础知识","source":"匿名投教 FAQ · v1","body":"基金净值是每份基金份额对应的资产净值。基金收益受市场波动、费用和持有时间等因素影响，过去表现不代表未来表现。投资者应阅读基金法律文件并结合自身风险承受能力独立判断。","tags":"基金 净值 收益 风险"},

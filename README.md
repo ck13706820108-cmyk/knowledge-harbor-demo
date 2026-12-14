@@ -58,6 +58,10 @@ python3 server.py
 
 ## 部署
 
-提供 [render.yaml](render.yaml) 作为 Render 免费 Web Service 演示配置。连接代码仓库后由 Blueprint 创建 Python 服务，启动命令为 `python server.py`。免费实例没有持久磁盘，重部署或实例重启后本地 SQLite 数据可能重置；这份演示数据可重新生成。部署后请打开服务 URL，走一遍 `docs/TEST_PLAN.md` 中的主要场景再提交。需要跨部署持久保存知识时，应配置持久化数据库或选择支持持久盘的付费服务。
+提供 [vercel.json](vercel.json) 与 [api/index.py](api/index.py) 作为 Vercel Hobby 演示配置：将 GitHub 仓库导入 Vercel，Framework Preset 选 Other，保持项目根目录，使用默认 Build Command（无依赖）并部署。Vercel Python Runtime 将 `/api/*` 请求转到同一个处理器；根目录的 HTML/CSS/JS 由静态文件服务提供。Hobby 是免费个人项目方案，但有使用上限，超限后部分功能会暂停。具体限制以 [Vercel Hobby 文档](https://vercel.com/docs/plans/hobby) 为准。
 
-公开源码仓库：[GitHub](https://github.com/ck13706820108-cmyk/knowledge-harbor-demo)。公开 Web 产品 URL 将在 Render 部署完成后补入此处。免费实例没有持久磁盘，重新部署或实例重启后演示数据库可能重置。
+Vercel 函数把 SQLite 放在 `/tmp/knowledge-harbor-demo.db`。该文件是临时的，且 Serverless 不保证请求总落到同一实例，因此此部署只用于短期交互演示：数据库可能重置，跨请求的知识编辑、版本和运营事件不保证持久一致。正式演示前请验证关键流程；生产需要外部持久数据库、身份认证和权限控制。不要录入真实个人信息、账户信息或业务数据。未配置模型时仍使用本地词项检索和证据摘录。
+
+也保留 [render.yaml](render.yaml) 供有 Render 账号且不介意其账号验证要求时选择。Render 免费实例不收取月费，但当前账号流程弹出 Add Card 验证，因此本次采用 Vercel，不要求添加银行卡。
+
+公开源码仓库：[GitHub](https://github.com/ck13706820108-cmyk/knowledge-harbor-demo)。公开 Web 产品 URL 会在免绑卡部署成功后补入此处。
