@@ -58,10 +58,10 @@ python3 server.py
 
 ## 部署
 
-提供 [vercel.json](vercel.json) 与 [api/index.py](api/index.py) 作为 Vercel Hobby 演示配置：将 GitHub 仓库导入 Vercel，Framework Preset 选 Other，保持项目根目录，使用默认 Build Command（无依赖）并部署。Vercel Python Runtime 将 `/api/*` 请求转到同一个处理器；根目录的 HTML/CSS/JS 由静态文件服务提供。Hobby 是免费个人项目方案，但有使用上限，超限后部分功能会暂停。具体限制以 [Vercel Hobby 文档](https://vercel.com/docs/plans/hobby) 为准。
+免绑卡部署建议使用 PythonAnywhere Beginner 免费账号。当前账号的 Vercel 注册页识别了中国 +86 区号，但提示手机号暂时被拦截 12 小时。PythonAnywhere 官方 Beginner 方案提供一个 Web App、512 MiB 存储和受限 CPU；新账号的免费 Web App 有一个月有效期，适合限时演示，不适合长期或生产服务。详见 [官方套餐说明](https://www.pythonanywhere.com/pricing/) 和 [免费账号限制](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/)。
 
-Vercel 函数把 SQLite 放在 `/tmp/knowledge-harbor-demo.db`。该文件是临时的，且 Serverless 不保证请求总落到同一实例，因此此部署只用于短期交互演示：数据库可能重置，跨请求的知识编辑、版本和运营事件不保证持久一致。正式演示前请验证关键流程；生产需要外部持久数据库、身份认证和权限控制。不要录入真实个人信息、账户信息或业务数据。未配置模型时仍使用本地词项检索和证据摘录。
+部署步骤：注册 Beginner 账号并验证邮箱；在 Bash Console 执行 `git clone https://github.com/ck13706820108-cmyk/knowledge-harbor-demo.git`；在 Web 页新建 Manual Configuration 应用；编辑 WSGI 配置文件，在文件顶部加入 `import sys` 与 `sys.path.insert(0, '/home/你的用户名/knowledge-harbor-demo')`，再写入 `from wsgi import application`；保存后 Reload。站点 URL 为 `https://你的用户名.pythonanywhere.com`。`wsgi.py` 将现有 HTTP 路由接入 PythonAnywhere WSGI，SQLite 文件留在账号目录下。部署后按 `docs/TEST_PLAN.md` 操作并记录结果。
 
-也保留 [render.yaml](render.yaml) 供有 Render 账号且不介意其账号验证要求时选择。Render 免费实例不收取月费，但当前账号流程弹出 Add Card 验证，因此本次采用 Vercel，不要求添加银行卡。
+PythonAnywhere 免费账号对外网访问有限制；本演示默认不依赖外部模型，因此不受模型 API 出站访问影响。未配置模型时仍使用本地词项检索和证据摘录。免费账号配额、有效期和使用政策可能变化，请以官方页面为准。不要录入真实个人信息、账户信息或业务数据。另保留 [vercel.json](vercel.json) 与 [api/index.py](api/index.py) 作为 Vercel Serverless 备选；该方式把 SQLite 放在临时目录，不保证跨实例持久一致。
 
-公开源码仓库：[GitHub](https://github.com/ck13706820108-cmyk/knowledge-harbor-demo)。公开 Web 产品 URL 会在免绑卡部署成功后补入此处。
+公开源码仓库：[GitHub](https://github.com/ck13706820108-cmyk/knowledge-harbor-demo)。部署完成后请把实际 Web 产品 URL 填入此处。
